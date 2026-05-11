@@ -1,0 +1,408 @@
+@keyframes lightsRotate {
+  0% {
+    transform: rotate(0);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.caseRoulette {
+  position: relative;
+  overflow: hidden;
+  padding: 100px 0;
+  margin-top: -100px;
+  min-width: 1486px;
+
+  --lights-index: 10;
+  --loot-item-container-index: 30;
+  --dropped-loot-item-container-index: 25;
+  --loot-item-index: 15;
+  --loot-item-bottom-line-index: 20;
+  --blackout-index: 20;
+
+  --dropped-loot-gray-box-shadow: 0px 0px 23.99px 0px #5f678a, 0px 0px 13.709px 0px #5f678a,
+    0px 0px 7.997px 0px #5f678a, 0px 0px 3.998px 0px #5f678a, 0px 0px 1.142px 0px #5f678a,
+    0px 0px 0.571px 0px #5f678a;
+
+  --dropped-loot-green-box-shadow: 0px 0px 23.99px 0px #5da51d, 0px 0px 13.709px 0px #5da51d,
+    0px 0px 7.997px 0px #5da51d, 0px 0px 3.998px 0px #5da51d, 0px 0px 1.142px 0px #5da51d,
+    0px 0px 0.571px 0px #5da51d;
+
+  --dropped-loot-blue-box-shadow: 0px 0px 11.995px 0px #2d75d9, 0px 0px 6.854px 0px #2d75d9,
+    0px 0px 3.998px 0px #2d75d9, 0px 0px 1.999px 0px #2d75d9, 0px 0px 0.571px 0px #2d75d9,
+    0px 0px 0.286px 0px #2d75d9;
+
+  --dropped-loot-purple-box-shadow: 0px 0px 23.99px 0px #a415de, 0px 0px 13.709px 0px #a415de,
+    0px 0px 7.997px 0px #a415de, 0px 0px 3.998px 0px #ffc6ff, 0px 0px 1.142px 0px #ffc6ff,
+    0px 0px 0.571px 0px #ffc6ff;
+
+  --dropped-loot-red-box-shadow: 0px 0px 23.991px 0px #bf2651, 0px 0px 13.709px 0px #bf2651,
+    0px 0px 7.997px 0px #bf2651, 0px 0px 3.998px 0px #bf2651, 0px 0px 1.142px 0px #bf2651,
+    0px 0px 0.571px 0px #bf2651;
+
+  --dropped-loot-yellow-box-shadow: 0px 0px 23.991px 0px #dec61b, 0px 0px 13.709px 0px #dec61b,
+    0px 0px 7.997px 0px #dec61b, 0px 0px 3.998px 0px #dec61b, 0px 0px 1.142px 0px #dec61b,
+    0px 0px 0.571px 0px #dec61b;
+}
+
+.rouletteContainer {
+  position: relative;
+}
+
+.roulette {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  z-index: 5;
+  will-change: transform;
+}
+
+.blackout {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: var(--blackout-index);
+
+  &.wider {
+    div {
+      max-width: 560px;
+    }
+  }
+
+  div {
+    position: absolute;
+    max-width: 100px;
+    width: 100%;
+    height: 100%;
+    transition: 1s max-width ease-out;
+
+    &:nth-of-type(1) {
+      left: -1px;
+      background: linear-gradient(270deg, rgba(35, 93, 190, 0) 0%, #090d31 100%);
+    }
+
+    &:nth-of-type(2) {
+      right: -1px;
+      background: linear-gradient(270deg, #090d31 0, #235dbe00 100%);
+    }
+  }
+}
+
+.lootItemContainer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 280px;
+  width: 100%;
+  min-height: 312px;
+  flex-shrink: 0;
+  border-radius: 15px;
+  transition: 1s max-width, min-height ease-out;
+  z-index: var(--loot-item-container-index);
+
+  &.dropped {
+    max-width: 355px;
+    min-height: 395.58px;
+    z-index: var(--dropped-loot-item-container-index);
+  }
+}
+
+.lootItem {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 280px;
+  width: 100%;
+  min-height: 312px;
+  border-radius: 15px;
+  padding: 0 20px 20px;
+  box-sizing: border-box;
+  transition: 1s transform ease-out;
+  z-index: var(--loot-item-index);
+
+  &.dropped {
+    transform: scale3d(1.26787, 1.26787, 1);
+
+    &.gray {
+      box-shadow: var(--dropped-loot-gray-box-shadow);
+    }
+
+    &.green {
+      box-shadow: var(--dropped-loot-green-box-shadow);
+    }
+
+    &.blue {
+      box-shadow: var(--dropped-loot-blue-box-shadow);
+    }
+
+    &.purple {
+      box-shadow: var(--dropped-loot-purple-box-shadow);
+    }
+
+    &.red {
+      box-shadow: var(--dropped-loot-red-box-shadow);
+    }
+
+    &.yellow {
+      box-shadow: var(--dropped-loot-yellow-box-shadow);
+    }
+  }
+
+  p {
+    margin-top: auto;
+    font-family: var(--font-exo2);
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+}
+
+.lootItemLights {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: lightsRotate 3.5s linear infinite;
+  z-index: var(--lights-index);
+
+  svg stop:nth-of-type(1) {
+    stop-color: #090d31;
+  }
+
+  &.gray svg stop {
+    &:nth-of-type(2) {
+      stop-color: #5c6288;
+    }
+
+    &:nth-of-type(3) {
+      stop-color: #5c6288;
+    }
+  }
+
+  &.green svg stop {
+    &:nth-of-type(2) {
+      stop-color: #3a7c18;
+    }
+
+    &:nth-of-type(3) {
+      stop-color: #55961f;
+    }
+  }
+
+  &.blue svg stop {
+    &:nth-of-type(2) {
+      stop-color: #2d74d7;
+    }
+
+    &:nth-of-type(3) {
+      stop-color: #2d74d7;
+    }
+  }
+
+  &.purple svg stop {
+    &:nth-of-type(2) {
+      stop-color: #a214db;
+    }
+
+    &:nth-of-type(3) {
+      stop-color: #aa15e5;
+    }
+  }
+
+  &.red svg stop {
+    &:nth-of-type(2) {
+      stop-color: #b22451;
+    }
+
+    &:nth-of-type(3) {
+      stop-color: #b22451;
+    }
+  }
+
+  &.yellow svg stop {
+    &:nth-of-type(2) {
+      stop-color: #dfc71b;
+    }
+
+    &:nth-of-type(3) {
+      stop-color: #dfc71b;
+    }
+  }
+}
+
+.imgContainer {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 56px;
+}
+
+.lootItemImg {
+  position: relative;
+  z-index: 10;
+}
+
+.triangles {
+  position: absolute;
+  display: flex;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+.triangle {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  left: 50%;
+
+  &Top {
+    top: 59px;
+    transform: translateX(-50%) rotate(90deg);
+  }
+
+  &Bottom {
+    bottom: 59px;
+    transform: translateX(-50%) rotate(-90deg);
+  }
+}
+
+.bottomLine {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 120px;
+  height: 4px;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  z-index: var(--loot-item-bottom-line-index);
+
+  &.gray {
+    background: #8f9ac5;
+  }
+
+  &.green {
+    background: #7fff25;
+  }
+
+  &.blue {
+    background: #2280ff;
+  }
+
+  &.purple {
+    background: #b800ff;
+  }
+
+  &.red {
+    background: #ff003d;
+  }
+
+  &.yellow {
+    background: #ffe400;
+  }
+}
+
+.logo {
+  position: absolute;
+}
+
+@media screen and (max-width: 1526px) {
+  .caseRoulette {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1486px;
+  }
+}
+
+@media screen and (max-width: 1486px) {
+  .blackout {
+    width: 100vw;
+    left: 50%;
+    transform: translateX(-50%);
+
+    &.wider {
+      div {
+        max-width: 38%;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .blackout {
+    &.wider {
+      div {
+        max-width: 30%;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .caseRoulette {
+    min-width: 840px;
+    width: 840px;
+  }
+
+  .roulette {
+    gap: 10px;
+  }
+
+  .lootItemContainer {
+    max-width: 160px;
+    min-height: 170px;
+
+    &.dropped {
+      max-width: 200px;
+      min-height: 212.5px;
+    }
+  }
+
+  .lootItem {
+    max-width: 160px;
+    min-height: auto;
+    height: 170px;
+    padding: 0 10px;
+
+    p {
+      margin-top: 10px;
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+  }
+
+  .imgContainer {
+    margin-top: 10px;
+    width: 100px;
+    height: 100px;
+
+    & > img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .blackout {
+    div {
+      max-width: 50px;
+    }
+  }
+
+  .lootItemLights {
+    svg {
+      transform: scale(0.65);
+    }
+  }
+}

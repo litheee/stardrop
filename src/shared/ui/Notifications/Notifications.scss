@@ -1,0 +1,74 @@
+.Toastify {
+  &__toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    width: 325px;
+    padding: 20px 20px 35px;
+    border-radius: 10px;
+    font-family: var(--font-exo2);
+    font-size: 16px;
+    line-height: 16px;
+    font-weight: 400;
+    color: #fff;
+    box-shadow: 0 0 15px 2px rgba(0, 0, 0, 0.25);
+
+    &--error {
+      background: rgba(139, 47, 53, 0.9);
+    }
+
+    &--success {
+      background: rgba(33, 76, 51, 0.9);
+    }
+
+    h4 {
+      padding: 8px 0;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 16px;
+    }
+
+    p {
+      margin-top: 5px;
+      font-size: 15px;
+      font-weight: 500;
+    }
+  }
+}
+
+.Toastify__toast-icon {
+  width: auto;
+  margin-inline-end: 0;
+}
+
+.Toastify__progress-bar {
+  opacity: 1;
+
+  &--success {
+    background: linear-gradient(90deg, #3b734d 0%, #a0e458 100%);
+  }
+
+  &--error {
+    background: linear-gradient(90deg, #e05963 0%, #ff697e 100%);
+  }
+
+  &--wrp {
+    width: calc(100% - 38px);
+    bottom: 19px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 5px;
+  }
+
+  &--bg {
+    opacity: 1;
+
+    &.Toastify__progress-bar--error {
+      background: #692a2e;
+    }
+
+    &.Toastify__progress-bar--success {
+      background: #1c4231;
+    }
+  }
+}

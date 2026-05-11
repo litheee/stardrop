@@ -1,0 +1,56 @@
+.contractPrize {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 531px;
+}
+
+.prizeImg {
+  position: absolute;
+  z-index: 10;
+}
+
+.explosion {
+  position: absolute;
+}
+
+@media screen and (max-width: 1024px) {
+  .prizeImg {
+    width: 223px;
+    height: 223px;
+  }
+
+  .prizeBg {
+    width: 626px;
+    height: 394px;
+  }
+
+  .explosion {
+    width: 900px;
+    height: 900px;
+  }
+
+  .contractPrize {
+    height: 360px;
+  }
+}
+
+@media screen and (max-width: 670px) {
+  .explosion {
+    width: 600px;
+    height: 600px;
+  }
+
+  .prizeImg {
+    width: 185px;
+    height: 185px;
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .prizeBg {
+    width: 569px;
+    height: 358px;
+  }
+}
